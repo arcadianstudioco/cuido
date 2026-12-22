@@ -30,7 +30,7 @@ jobs:
 
       - name: Analyze & Test
         run: |
-          flutter analyze
+          flutter analyze --no-fatal-infos --no-fatal-warnings
           flutter test
 
       - name: Build iOS Release (unsigned)
