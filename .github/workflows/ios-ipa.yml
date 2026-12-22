@@ -1,0 +1,54 @@
+name: Cuido iOS Unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'app_flutter/**'
+      - '.github/workflows/ios-ipa.yml'
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: app_flutter
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Analyze & Test
+        run: |
+          flutter analyze
+          flutter test
+
+      - name: Build iOS Release (unsigned)
+        run: |
+          flutter build ios --release --no-codesign \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL || 'https://ufllwzofdsxydtzaccdz.supabase.co' }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVmbGx3em9mZHN4eWR0emFjY2R6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTAzMTUsImV4cCI6MjExMjkyNjMxNX0.qmWJRRoLWrT1hyGAiQ6Opq59oG8-Wqsk5Y84b7p7e3U' }}
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -r build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa
+          zip -r -y cuido.ipa Payload
+
+      - name: Upload cuido.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cuido-ios-unsigned-ipa
+          path: app_flutter/build/ipa/cuido.ipa
+          retention-days: 30

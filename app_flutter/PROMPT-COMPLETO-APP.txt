@@ -1,0 +1,75 @@
+PEGA ESTE TEXTO COMPLETO EN GOOGLE STUDIO / GEMINI PARA ACTUALIZAR LA APP CUIDO
+=====================================================================
+
+Aplica en la aplicación Cuido (Flutter, Android e iOS) todos estos cambios, idénticos a la web, diseño Cuido (crema #FFF9F2, coral #FF6B4A, verde #0E7C66, logo oficial, español, sin la palabra "barrio", precios en pesos colombianos):
+
+1) EXPLORAR SIN CUENTA + MODAL DE RESERVA
+Se puede ver todo sin cuenta. Al tocar "Enviar solicitud" o contactar sin haber iniciado sesión, aparece una hoja/modal inferior blanca con bordes redondeados: logo oficial de Cuido arriba centrado, título "Inicia sesión para reservar", texto "Para hacer una cita con [nombre del cuidador], proteger tu pago y generar tu comprobante en Cuido, debes registrarte o iniciar sesión.", botón coral "Registrarme como cliente", botón blanco con borde verde "Ya tengo una cuenta · Iniciar sesión" y "Cancelar" abajo a la derecha. Cada botón manda directo a su pantalla.
+
+2) CHAT BLOQUEADO HASTA LA CITA
+Sin enviar solicitud, no se puede contactar al cuidador: el Chat Cuido con ese cuidador aparece bloqueado con candado y explicación. Se desbloquea cuando la persona hace la cita (solicitud enviada/aceptada).
+
+3) CONTROLES DE DUEÑO SOLO CON SESIÓN
+"Este es tu perfil", "Pausar mi perfil" y "Eliminar perfil" SOLO aparecen cuando la sesión activa es la dueña de ese perfil. Sin sesión o con otra cuenta, nunca.
+
+4) PANELES CLAROS POR ROL
+Título visible según el rol: "Panel de cliente", "Panel de cuidador", "Panel de tienda" y "Panel de administración", con cambio de panel si la cuenta tiene varios roles. Al registrarse e iniciar sesión, el cuidador ve en su panel cómo crear/completar su perfil y agregar sus servicios.
+
+5) PANEL DE ADMINISTRACIÓN SOLO PARA EL DUEÑO
+Al iniciar sesión agencyarcadian@gmail.com, abre directo el Panel de administración: clientes, cuidadores, tiendas, solicitudes, pagos (verificar comprobantes y liberar pago al cuidador al terminar el servicio), verificaciones pendientes, moderación de comunidad y cuentas de pago de Cuido. Nadie más puede verlo.
+
+6) VERIFICACIÓN CON INSIGNIA + QR
+En el Panel de cuidador, "Verifica tu cuenta": elige documento (cédula de ciudadanía, cédula de extranjería o pasaporte) y sube foto de ambos lados. Opciones "Verificar manual" y "Verificar con código QR": si empieza en la web y escanea el QR, la app continúa en el paso donde quedó (código temporal seguro que vence en minutos). Queda "En revisión", sincronizado web/app en tiempo real. El dueño aprueba o rechaza en su panel; solo al aprobar aparece la insignia "Verificado" junto al nombre. Documentos nunca públicos.
+
+7) VARIOS SERVICIOS POR CUIDADOR
+Botón visible "Agregar otro servicio": cada servicio con tipo (paseo, guardería, alojamiento, cuidado de mascota, visita a gatos), zona/sector, precio (por día/hora/noche) y experiencia; poder quitar servicios. En el perfil el cliente elige cuál servicio quiere al solicitar.
+
+8) FOTO DE PERFIL Y BANNERS SEPARADOS
+Campos claros y separados: "Foto de perfil" (su cara, circular junto al nombre y en el saludo "Hola [nombre]"; la inicial solo si no hay foto) y "Banner / fotos de portada" (2 o 3 fotos grandes que se deslizan en tarjeta y detalle, con indicador 1/3). La foto de perfil nunca se pone como banner si hay banners.
+
+9) EDITAR PERFIL VISIBLE
+Botón "Editar perfil" visible en el panel y en su perfil público si es el dueño: edita foto, banners, datos, servicios y precios, experiencia, zona y cuentas de pago.
+
+10) REGISTRO SIN ERRORES FALSOS
+Si el correo ya tiene cuenta, decirlo claro y ofrecer iniciar sesión, nunca un error genérico de contraseña. Contraseña mínimo 8 caracteres con un símbolo, barra Débil/Media/Fuerte, correo confirmado dos veces.
+
+11) COMPRESIÓN DE IMÁGENES
+Toda foto que se suba (perfil, banners, comunidad, tienda, documento, comprobante) se comprime automáticamente antes de guardarse, manteniendo calidad visible (redimensionar a un máximo razonable, formato ligero WebP/JPEG), estilo WordPress: se guarda el archivo/enlace y la app carga la versión ligera, no la original pesada.
+
+En Supabase (misma base que la web, tiempo real): caregiver_verifications con token QR temporal y RLS (solo cuidadora dueña y administrador), verified en caregivers solo editable por el administrador, servicios múltiples por cuidador, foto de perfil y arreglo de banners separados.
+
+12) INGRESO LIMPIO, OJITO Y SESIÓN ABIERTA
+En iniciar sesión: ojito para ver/ocultar la contraseña, casilla "Mantener sesión abierta" y la sesión queda abierta hasta que la persona la cierre. Solo el enlace "¿Olvidaste tu contraseña?" para cambiarla ella misma con código al correo; nada de textos largos debajo de contraseña.
+
+13) GUARDAR PERFIL
+Botón fijo "Guardar" en el perfil/panel y todo lo guardado persiste al salir y volver a entrar.
+
+14) INSIGNIA Y CAJAS DE DOCUMENTO
+La insignia de verificado es como la de Instagram pero con la huellita de Cuido, profesional. Las cajas "Frente del documento" y "Reverso del documento" pequeñas, tamaño cédula, no exageradas.
+
+15) PAGO PROTEGIDO + COMISIÓN 12% (APROBADO 2026-12-16)
+El cliente NO paga directo al cuidador: paga a Cuido por Nequi, Nu o Bancolombia, eligiendo QR o llave/número de cuenta (los QR y llaves los configura Edwin en Panel de administración > Pagos; Nequi y Nu ya configurados, Bancolombia cuando el banco entregue la cuenta). Comisión de Cuido: 12% total, guardada en cada pago. Ejemplo: servicio $40.000 → Cuido se queda $4.800 y al cuidador se le pagan $35.200 (reparto visible en Pagos: total, pago al cuidador, comisión Cuido). Comprobante bonito y detallado con folio.
+
+16) FLUJO ESTILO AIRBNB / DOBLE CONFIRMACIÓN
+Estados claros: solicitado → pagado por verificar → pago verificado → servicio en curso → servicio hecho confirmado → pago liberado. El cuidador marca "Servicio terminado", el cliente confirma "Ya el servicio fue hecho" y SOLO con las dos confirmaciones Edwin libera el pago desde su panel (manual por ahora; automático requiere pasarela tras RUT). Sin doble confirmación no se libera dinero.
+
+17) CONTRATO OBLIGATORIO AL REGISTRARSE
+Cuidador, cliente y tienda deben leer y aceptar el contrato/normas de Cuido de su rol antes de crear la cuenta: cuidado responsable, pagos solo por la plataforma con comisión del 12%, nada de acuerdos por fuera, verificación de identidad, comunidad y seguridad, cancelaciones. Casilla obligatoria, enlace para leerlo completo sin perder el formulario, aceptación registrada con fecha y visible en el Panel de administración. Sin aceptar, no se crea la cuenta.
+
+18) CHAT CUIDO SOLO CON SESIÓN
+"Chat Cuido" en el menú de arriba y en la barra inferior del teléfono SOLO aparece con sesión iniciada. Sin sesión no aparece. Y con cada cuidador sigue bloqueado hasta enviar la solicitud/hacer la cita.
+
+19) SOLICITUDES ARRIBA + COMPLETAR PERFIL COLAPSABLE
+En Panel de cuidador y Panel de cliente las solicitudes llegan ARRIBA como bloque principal, no abajo. "Completa tu perfil" arriba, cerrado y compacto (título, porcentaje y barra), con "Ver pasos" para expandir y "Ocultar" para cerrar; recuerda cómo lo dejó. Paneles estilo administración: secciones claras arriba, sin bajar a buscar.
+
+20) PIE LIMPIO Y REGLAS FINALES
+Footer solo: "© 2026 Arcadian · Medellín, Colombia" y "Todos los derechos reservados"; términos solo en Legal, sin enlaces duplicados abajo. Nombre solo "Cuido". Nunca "barrio": zona/sector/cerca de tu casa. Sin WhatsApp externo en ninguna parte. Comunidad exige cuenta/iniciar sesión. Reseñas solo de clientes reales con servicio completado (una por servicio); solicitudes solo con sesión y fechas válidas. Guardar en Pagos/perfil nunca cierra la sesión.
+
+
+21) TIENDAS ALIADAS TIPO E-COMMERCE CON FOTOS DE PRODUCTOS (MEJORA 2026-12-16)
+En "Tiendas aliadas" la tarjeta solo muestra foto, nombre, ubicación y botón "Ver tienda". Al tocar "Ver tienda" se abre el perfil completo y espacioso de la tienda, tipo e-commerce e igual de amplio que el perfil de un cuidador (nunca un modal pequeño): foto grande, si hace domicilios o es solo recogida en tienda, descripción, todo lo que vende con su precio, lo que no vende, horario y dónde está, con botones "Escribir a la tienda" por Chat Cuido, "Llamar a la tienda" y "Cómo llegar".
+En la tienda NO se compra ni se paga ahí mismo (sin carrito ni checkout): el cliente le escribe por Chat Cuido, por ejemplo "¿Tienen este? Guárdeme uno, que voy de camino", y la tienda responde desde su propio Panel de tienda (al registrarse crea su contraseña y entra como Tienda). Sin sesión, "Escribir a la tienda" lleva a registrarse como cliente o iniciar sesión. Sin WhatsApp externo.
+Cada producto tiene FOTO visible: la tienda sube la foto (con recortador) y la descripción de cada producto al registrarse y también después desde su panel en "Editar mis productos" (cambiar/quitar foto; distintivo "Sin foto" donde falte). En el perfil de la tienda los productos se ven en cuadrícula con foto y precio, y al tocar un producto se abre su ficha completa: foto grande, todo lo que es el producto (descripción, presentación y precio), si es domicilio o recogida, horario, ubicación y botón "Preguntar por este producto", que abre Chat Cuido con el mensaje ya escrito.
+Registro de tienda: cada producto con nombre, presentación, precio en pesos colombianos, foto y descripción; elección explícita y obligatoria de "Hace domicilios" o "Solo recogida en tienda", visible en su perfil y en cada producto. Ubicación exacta obligatoria. Todo sincronizado con la web en la misma base Supabase (store_products, store_conversations, store_chat_messages).
+
+SINCRONIZACIÓN: misma base Supabase que la web, Realtime activado. Lo que pasa en la app pasa en la web y al revés: registros, perfiles, servicios, solicitudes, Chat Cuido, pagos, verificaciones, comunidad y tiendas. Onboarding solo en la app (3 pantallas, primera vez), nunca en la web.

@@ -1,0 +1,6 @@
+{
+  "name": "Cuido",
+  "description": "Plataforma estilo Airbnb para encontrar cuidadores de mascotas de confianza en Medellín, Itagüí, Envigado, Sabaneta y Laureles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

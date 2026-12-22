@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Cuido</string>
+    <string name="tagline_valley">Medellín y Valle de Aburrá</string>
+    <string name="nav_explore">Explorar</string>
+    <string name="nav_requests">Solicitudes</string>
+    <string name="nav_community">Comunidad</string>
+    <string name="nav_account">Mi cuenta</string>
+    <string name="search_pill_hint">¿Dónde? · ¿Qué servicio? · ¿Cuándo?</string>
+</resources>

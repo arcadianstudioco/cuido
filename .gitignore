@@ -1,0 +1,13 @@
+.vercel
+.env*
+*.jks
+*.keystore
+*.apk
+*.aab
+*.ipa
+cuido-publica-vercel.zip
+**/build/
+**/.gradle/
+**/.kotlin/
+**/.dart_tool/
+**/local.properties
